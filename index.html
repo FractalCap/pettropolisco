@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pettropolis Co | Clínica Veterinaria, Petshop y Grooming Premium</title>
+    <meta name="description" content="Una clínica fear-free, grooming profesional y boutique nutricional donde tu mascota encuentra salud integral bajo una filosofía de bienestar absoluto.">
+    
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) con Configuración de Marca Estricta -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-bg': '#F9F8F6',
+                        'brand-text': '#2D2A26',
+                        'brand-light': '#EFECE6',
+                        'brand-navy': '#071C3D',
+                        'brand-gold': '#F7B324',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'slow-pan': 'panImage 40s ease-in-out infinite alternate',
+                        'scroll-line': 'scrollLine 2s cubic-bezier(0.77, 0, 0.175, 1) infinite',
+                    },
+                    keyframes: {
+                        panImage: {
+                            '0%': { transform: 'scale(1.05) translate(0, 0)' },
+                            '100%': { transform: 'scale(1.15) translate(-2%, -2%)' }
+                        },
+                        scrollLine: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Estilos Base y Utilidades Personalizadas */
+        body {
+            background-color: #F9F8F6;
+            color: #2D2A26;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Utilidad de Animación al Hacer Scroll (Fade-In) */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1), transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ocultar scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Estilo personalizado para el input date */
+        .date-input-overlay::-webkit-calendar-picker-indicator {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%; height: 100%;
+            opacity: 0; cursor: pointer;
+        }
+
+        /* Quitar flecha de selects */
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        /* Animación del Menú Hamburguesa */
+        .hamburger-line { transition: all 0.3s ease-in-out; }
+        .menu-open .hamburger-line-1 { transform: translateY(8px) rotate(45deg); }
+        .menu-open .hamburger-line-2 { opacity: 0; }
+        .menu-open .hamburger-line-3 { transform: translateY(-8px) rotate(-45deg); }
+
+        /* Ajuste del Navbar en Scroll a color Brand Navy */
+        #navbar {
+            transition: background-color 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+        }
+        #navbar.scrolled {
+            background-color: rgba(7, 28, 61, 0.98); /* brand-navy */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="font-sans relative">
+
+    <!-- BARRA DE NAVEGACIÓN DINÁMICA -->
+    <nav id="navbar" class="fixed w-full z-50 top-0 left-0 py-4 text-white">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            
+            <!-- Logo Pettropolis Co -->
+            <a href="#inicio" class="flex items-center gap-3 group relative z-50 transition-transform duration-300 hover:scale-105">
+                <img src="https://i.postimg.cc/nhh6xwn8/logo.png" alt="Pettropolis Co Logo" class="h-10 md:h-14 w-auto object-contain">
+                <div class="hidden sm:flex flex-col text-left">
+                    <span class="font-serif font-bold text-lg leading-none tracking-wide text-white">Pettropolis<span class="text-brand-gold">co</span></span>
+                    <span class="text-[0.6rem] uppercase tracking-[0.15em] text-white/80 mt-1">Petshop | Veterinaria | Grooming</span>
+                </div>
+            </a>
+
+            <!-- Enlaces de Escritorio -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
+                <a href="#servicios" class="hover:text-brand-gold transition-colors">Servicios</a>
+                <a href="#filosofia" class="hover:text-brand-gold transition-colors">Filosofía</a>
+                <a href="#testimonios" class="hover:text-brand-gold transition-colors">Pacientes</a>
+                <a href="#reserva" class="px-6 py-2.5 bg-brand-gold text-brand-navy rounded font-semibold hover:bg-white hover:text-brand-navy transition-colors duration-300 shadow-lg shadow-brand-gold/20">
+                    AGENDAR CITA
+                </a>
+            </div>
+
+            <!-- Botón Menú Móvil -->
+            <button id="mobile-menu-btn" class="md:hidden relative z-50 w-8 h-6 flex flex-col justify-between items-center focus:outline-none" aria-label="Abrir menú">
+                <span class="hamburger-line hamburger-line-1 w-full h-[2px] bg-white rounded"></span>
+                <span class="hamburger-line hamburger-line-2 w-full h-[2px] bg-white rounded"></span>
+                <span class="hamburger-line hamburger-line-3 w-full h-[2px] bg-white rounded"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MENÚ MÓVIL (OVERLAY) -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-navy z-40 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center items-center">
+        <div class="flex flex-col items-center gap-10 text-white font-serif text-2xl">
+            <a href="#servicios" class="mobile-link hover:text-brand-gold transition-colors">Servicios</a>
+            <a href="#filosofia" class="mobile-link hover:text-brand-gold transition-colors">Nuestra Filosofía</a>
+            <a href="#testimonios" class="mobile-link hover:text-brand-gold transition-colors">Pacientes</a>
+            <a href="#destacados" class="mobile-link hover:text-brand-gold transition-colors">Promociones</a>
+            <a href="#reserva" class="mobile-link mt-6 px-8 py-4 bg-brand-gold text-brand-navy font-sans text-sm tracking-[0.2em] uppercase rounded font-bold shadow-lg shadow-brand-gold/20">
+                Agendar Cita
+            </a>
+        </div>
+    </div>
+
+    <main>
+        <!-- 1. BLOQUE HERO -->
+        <section id="inicio" class="relative w-full h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0 bg-brand-navy">
+                <img src="https://i.postimg.cc/brg6zWmS/img.png" 
+                     alt="Perro tranquilo y feliz recibiendo cuidados" 
+                     class="w-full h-full object-cover animate-slow-pan opacity-80">
+                <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/70 via-brand-navy/40 to-brand-navy/90"></div>
+            </div>
+            
+            <div class="relative z-10 text-center px-6 max-w-4xl mx-auto flex flex-col items-center fade-in-up">
+                <div class="bg-brand-gold text-brand-navy text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 shadow-lg shadow-brand-gold/20 border border-brand-gold/50">
+                    Atención Todos los Días: 6:00am a 9:00pm
+                </div>
+                <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl text-white font-medium leading-[1.2] mb-8">
+                    Las mejores marcas, los mejores precios<br>
+                    <span class="italic text-brand-gold font-light">y domicilio hasta tu puerta.</span>
+                </h1>
+                <p class="text-white/80 text-lg md:text-xl font-light mb-12 max-w-2xl mx-auto leading-relaxed">
+                    Somos un mundo dedicado a consentir y cuidar a tus peluditos con amor, estilo y calidad. Todo en un solo lugar para su bienestar y felicidad en Cajicá.
+                </p>
+            </div>
+
+            <!-- Indicador animado de Scroll Minimalista -->
+            <a href="#servicios" aria-label="Desplazarse a los servicios" class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-70 hover:opacity-100 transition-opacity z-20 focus:outline-none">
+                <span class="text-white text-[0.65rem] uppercase tracking-[0.4em] font-medium">Descubre</span>
+                <div class="w-px h-16 bg-white/20 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-full bg-brand-gold animate-scroll-line"></div>
+                </div>
+            </a>
+        </section>
+
+        <!-- 2. NUEVA SECCIÓN VISUAL DE SERVICIOS -->
+        <section id="servicios" class="py-24 md:py-32 px-6 bg-white relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 md:mb-20 fade-in-up">
+                    <span class="text-brand-gold font-bold tracking-[0.2em] uppercase mb-4 flex items-center justify-center gap-2">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i> Nuestros Servicios
+                    </span>
+                    <h2 class="font-serif text-3xl md:text-5xl text-brand-navy mb-6">Una ciudad para consentirlos</h2>
+                    <p class="text-brand-navy/70 max-w-2xl mx-auto text-lg font-light">Llegó el lugar donde TODO pasa por amor a tu peludito. Combinamos medicina integral, estética profesional y la mejor nutrición.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Servicio 1: Veterinaria -->
+                    <div class="group relative rounded-2xl overflow-hidden h-[450px] shadow-xl fade-in-up" style="transition-delay: 100ms;">
+                        <img src="https://i.imgur.com/FCBqPKY.jpg" alt="Consulta Veterinaria" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/60 to-transparent opacity-90"></div>
+                        <div class="absolute inset-0 p-8 flex flex-col justify-end">
+                            <div class="w-12 h-12 rounded-full bg-brand-gold flex items-center justify-center mb-4 text-brand-navy shadow-lg">
+                                <i data-lucide="stethoscope" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-3">Consulta Veterinaria</h3>
+                            <p class="text-white/80 text-sm leading-relaxed mb-5">Atención médica profesional. ¡Agenda tu cita fácil y rápido! Elige fecha y hora sin registros ni complicaciones, disponible 24/7. Te esperamos para consentir a tu mascota.</p>
+                            <div class="inline-flex w-fit items-center bg-white/20 backdrop-blur-md text-white text-xs px-3 py-2 rounded border border-white/30 font-semibold tracking-wide">
+                                <i data-lucide="calendar-check" class="w-3.5 h-3.5 text-brand-gold mr-2"></i> Agenda 24/7
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 2: Grooming -->
+                    <div class="group relative rounded-2xl overflow-hidden h-[450px] shadow-xl fade-in-up" style="transition-delay: 200ms;">
+                        <img src="https://i.imgur.com/uJYKTHp.jpg" alt="Grooming Especializado" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/60 to-transparent opacity-90"></div>
+                        <div class="absolute inset-0 p-8 flex flex-col justify-end">
+                            <div class="w-12 h-12 rounded-full bg-brand-gold flex items-center justify-center mb-4 text-brand-navy shadow-lg">
+                                <i data-lucide="scissors" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-3">Peluquería & Grooming</h3>
+                            <p class="text-white/80 text-sm leading-relaxed mb-5">¡Del antes al WOW! Un buen baño hace la diferencia. Dale a tu peludito el cuidado, el estilo y el amor que se merece.</p>
+                            <div class="inline-flex w-fit items-center bg-white/20 backdrop-blur-md text-white text-xs px-3 py-2 rounded border border-white/30 font-semibold tracking-wide">
+                                <i data-lucide="tag" class="w-3.5 h-3.5 text-brand-gold mr-2"></i> 10% OFF (1 día ant.)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 3: Petshop -->
+                    <div class="group relative rounded-2xl overflow-hidden h-[450px] shadow-xl fade-in-up" style="transition-delay: 300ms;">
+                        <img src="https://i.imgur.com/L94JbZA.jpg" alt="Petshop Especializado" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/60 to-transparent opacity-90"></div>
+                        <div class="absolute inset-0 p-8 flex flex-col justify-end">
+                            <div class="w-12 h-12 rounded-full bg-brand-gold flex items-center justify-center mb-4 text-brand-navy shadow-lg">
+                                <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-3">Petshop Especializado</h3>
+                            <p class="text-white/80 text-sm leading-relaxed mb-5">Desde alimento a granel hasta bultos de 30kg de las mejores marcas. Accesorios increíbles y la mejor nutrición para su salud.</p>
+                            <div class="inline-flex w-fit items-center bg-white/20 backdrop-blur-md text-white text-xs px-3 py-2 rounded border border-white/30 font-semibold tracking-wide">
+                                <i data-lucide="truck" class="w-3.5 h-3.5 text-brand-gold mr-2"></i> Domicilios Cajicá/Chía
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BLOQUE DEL PROBLEMA AL RESULTADO (AHORA EN AZUL MARINO PARA ALTO IMPACTO) -->
+        <section id="filosofia" class="py-24 md:py-32 px-6 bg-brand-navy overflow-hidden relative">
+            <!-- Patrón de fondo decorativo sutil -->
+            <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#F7B324 1px, transparent 1px); background-size: 30px 30px;"></div>
+            
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                    
+                    <!-- Imagen Izquierda (Ahora Carrusel Animado) -->
+                    <div class="relative fade-in-up">
+                        <div class="aspect-[4/5] md:aspect-[3/4] lg:aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl shadow-black/50 relative z-10 border border-white/10 group">
+                            
+                            <!-- Contenedor de Slides -->
+                            <div id="filosofia-carousel" class="relative w-full h-full">
+                                <img src="https://i.imgur.com/Ppb2PnH.jpg" alt="Atención veterinaria y cuidado" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100">
+                                <img src="https://i.imgur.com/SraB7xh.jpg" alt="Instalaciones PetTropolis" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0">
+                            </div>
+                            
+                            <!-- Controles (Flechas) -->
+                            <button id="prev-slide" aria-label="Imagen anterior" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-brand-navy/60 hover:bg-brand-gold text-white rounded-full flex items-center justify-center backdrop-blur-md transition-all duration-300 opacity-0 group-hover:opacity-100 z-20 focus:outline-none">
+                                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                            </button>
+                            <button id="next-slide" aria-label="Imagen siguiente" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-brand-navy/60 hover:bg-brand-gold text-white rounded-full flex items-center justify-center backdrop-blur-md transition-all duration-300 opacity-0 group-hover:opacity-100 z-20 focus:outline-none">
+                                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                            </button>
+
+                            <!-- Indicadores (Puntos) -->
+                            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+                                <button aria-label="Ir a slide 1" class="carousel-dot w-2.5 h-2.5 rounded-full bg-brand-gold transition-all duration-300"></button>
+                                <button aria-label="Ir a slide 2" class="carousel-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/80 transition-all duration-300"></button>
+                            </div>
+
+                        </div>
+                        <!-- Círculos decorativos -->
+                        <div class="absolute -bottom-8 -left-8 w-40 h-40 bg-brand-gold rounded-full z-0 opacity-20 blur-2xl"></div>
+                        <div class="absolute -top-8 -right-8 w-32 h-32 border border-brand-gold/30 rounded-full z-0"></div>
+                    </div>
+
+                    <!-- Contenido Derecha -->
+                    <div class="fade-in-up" style="transition-delay: 200ms;">
+                        <div class="inline-flex items-center justify-center p-3 bg-brand-gold/10 rounded-xl mb-6">
+                            <i data-lucide="heart-pulse" class="w-8 h-8 text-brand-gold stroke-[1.5]"></i>
+                        </div>
+                        
+                        <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl text-white mb-8 leading-tight">
+                            Aquí no solo los atendemos:<br>
+                            <span class="italic font-light text-brand-gold">los cuidamos con dedicación.</span>
+                        </h2>
+                        
+                        <div class="space-y-6 text-white/70 text-lg font-light leading-relaxed mb-10">
+                            <p>
+                                Porque sabemos que son parte de tu familia. Por ello, hemos diseñado una verdadera ciudad para consentirlos donde convergen la medicina veterinaria preventiva, la estética profesional y el mejor trato humano.
+                            </p>
+                            <p class="font-medium text-white border-l-2 border-brand-gold pl-5 py-1">
+                                Su bienestar físico y emocional es el centro de nuestra práctica clínica. Todo en un solo lugar para su felicidad.
+                            </p>
+                        </div>
+                        
+                        <!-- Caja de Confianza / Promesa -->
+                        <div class="p-6 md:p-8 border border-white/10 rounded-xl bg-white/5 backdrop-blur-md shadow-lg relative overflow-hidden group hover:bg-white/10 transition-colors duration-300">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-brand-gold/10 rounded-bl-full z-0"></div>
+                            <div class="relative z-10">
+                                <h3 class="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-brand-gold font-bold mb-3">
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-brand-gold"></i> La Promesa PetTropolis
+                                </h3>
+                                <p class="text-sm text-white/80 leading-relaxed">
+                                    Garantizamos instalaciones impecables, atención veterinaria profesional y un trato lleno de paciencia. Llegó el lugar donde TODO pasa por amor a tu peludito.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. BLOQUE DE CONFIANZA -->
+        <section id="testimonios" class="py-24 md:py-32 px-6 bg-brand-navy border-y border-white/5 relative">
+            <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-brand-gold/30 to-transparent"></div>
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="text-center mb-20 fade-in-up">
+                    <span class="text-brand-gold text-xs font-bold tracking-[0.2em] uppercase mb-4 block">Experiencias Reales</span>
+                    <h2 class="font-serif text-3xl md:text-5xl text-white mb-6">La familia PetTropolis</h2>
+                    <p class="text-white/70 max-w-2xl mx-auto text-lg font-light">Testimonios de quienes ya transformaron la vida de sus peluditos con nosotros.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                    <!-- Reseña 1 -->
+                    <div class="relative bg-white/5 border border-white/10 rounded-2xl p-8 lg:p-10 hover:bg-white/10 transition-colors duration-500 fade-in-up group overflow-hidden">
+                        <div class="absolute top-4 left-6 text-white/5 font-serif text-8xl pointer-events-none transform group-hover:-translate-y-2 transition-transform duration-500">"</div>
+                        
+                        <div class="flex gap-1 text-brand-gold mb-8 relative z-10">
+                            <i data-lucide="star" class="fill-current w-4 h-4"></i><i data-lucide="star" class="fill-current w-4 h-4"></i><i data-lucide="star" class="fill-current w-4 h-4"></i><i data-lucide="star" class="fill-current w-4 h-4"></i><i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        </div>
+                        
+                        <p class="font-serif italic text-white/90 text-lg leading-relaxed mb-10 relative z-10 font-light">
+                            "Es un excelente lugar para mascotas; el servicio es de primera. Ofrecen atención veterinaria, vacunación, peluquería, spa y petshop (comida, ropa y juguetes)."
+                        </p>
+                        
+                        <div class="flex items-center gap-4 mt-auto relative z-10">
+                            <div class="w-10 h-10 rounded-full bg-brand-gold flex items-center justify-center font-serif text-brand-navy font-bold">G</div>
+                            <div>
+                                <h4 class="font-semibold text-white text-sm">Gerardo Duque</h4>
+                                <p class="text-[0.65rem] text-brand-gold uppercase tracking-wider mt-0.5">Local Guide · Hace 3 meses</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reseña 2 -->
+                    <div class="relative bg-white/5 border border-white/10 rounded-2xl p-8 lg:p-10 hover:bg-white/10 transition-colors duration-500 fade-in-up group overflow-hidden" style="transition-delay: 150ms;">
+                        <div class="absolute top-4 left-6 text-white/5 font-serif text-8xl pointer-events-none transform group-hover:-translate-y-2 transition-transform duration-500">"</div>
+                        
+                        <div class="flex gap-1 text-brand-gold mb-8 relative z-10">
+                            <i data-lucide="star" class="fill-current w-4 h-4"></i><i data-lucide="star" class="fill-current w-4 h-4"></i><i data-lucide="star" class="fill-current w-4 h-4"></i><i data-lucide="star" class="fill-current w-4 h-4"></i><i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        </div>
+                        
+                        <p class="font-serif italic text-white/90 text-lg leading-relaxed mb-10 relative z-10 font-light">
+                            "Quiero recomendar este hermoso lugar para consentir a sus peluditos 🐶🐱✨ Ofrecen servicios de peluquería, y venta de accesorios y comida para perros y gatos."
+                        </p>
+                        
+                        <div class="flex items-center gap-4 mt-auto relative z-10">
+                            <div class="w-10 h-10 rounded-full bg-brand-gold flex items-center justify-center font-serif text-brand-navy font-bold">W</div>
+                            <div>
+                                <h4 class="font-semibold text-white text-sm">Wilson Welfar</h4>
+                                <p class="text-[0.65rem] text-brand-gold uppercase tracking-wider mt-0.5">Hace 1 mes</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reseña 3 -->
+                    <div class="relative bg-white/5 border border-white/10 rounded-2xl p-8 lg:p-10 hover:bg-white/10 transition-colors duration-500 fade-in-up group overflow-hidden" style="transition-delay: 300ms;">
+                        <div class="absolute top-4 left-6 text-white/5 font-serif text-8xl pointer-events-none transform group-hover:-translate-y-2 transition-transform duration-500">"</div>
+                        
+                        <div class="flex gap-1 text-brand-gold mb-8 relative z-10">
+                            <i data-lucide="star" class="fill-current w-4 h-4"></i><i data-lucide="star" class="fill-current w-4 h-4"></i><i data-lucide="star" class="fill-current w-4 h-4"></i><i data-lucide="star" class="fill-current w-4 h-4"></i><i data-lucide="star" class="fill-current w-4 h-4"></i>
+                        </div>
+                        
+                        <p class="font-serif italic text-white/90 text-lg leading-relaxed mb-10 relative z-10 font-light">
+                            "El servicio de peluquería y veterinaria fue excelente. A mis perros les encantó el servicio y fueron muy bien atendidos. Totalmente recomendado."
+                        </p>
+                        
+                        <div class="flex items-center gap-4 mt-auto relative z-10">
+                            <div class="w-10 h-10 rounded-full bg-brand-gold flex items-center justify-center font-serif text-brand-navy font-bold">D</div>
+                            <div>
+                                <h4 class="font-semibold text-white text-sm">Danna Veloza</h4>
+                                <p class="text-[0.65rem] text-brand-gold uppercase tracking-wider mt-0.5">Hace 1 mes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón de Redirección a Google Maps -->
+                <div class="text-center mt-16 fade-in-up">
+                    <a href="https://maps.app.goo.gl/cJasqas2dKjnb4b27" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 bg-white/5 hover:bg-brand-gold text-white hover:text-brand-navy rounded-full font-sans text-sm tracking-wide font-semibold transition-all duration-300 border border-white/10 hover:border-brand-gold shadow-lg group">
+                        <i data-lucide="map-pin" class="w-5 h-5 group-hover:-translate-y-1 transition-transform duration-300"></i>
+                        Ver todas nuestras reseñas en Google Maps
+                        <i data-lucide="external-link" class="w-4 h-4 ml-1 opacity-70"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. BLOQUE DE UBICACIÓN -->
+        <section id="ubicacion" class="py-24 md:py-32 px-6 bg-brand-bg relative overflow-hidden">
+            <!-- Patrón de fondo sutil -->
+            <div class="absolute top-0 right-0 w-1/2 h-full bg-brand-navy/5 -skew-x-12 transform origin-top hidden lg:block"></div>
+            
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="text-center mb-16 md:mb-20 fade-in-up">
+                    <span class="text-brand-gold font-bold tracking-[0.2em] uppercase mb-4 flex items-center justify-center gap-2">
+                        <i data-lucide="map" class="w-4 h-4 fill-current"></i> Visítanos
+                    </span>
+                    <h2 class="font-serif text-3xl md:text-5xl text-brand-navy mb-6">Estamos ubicados en</h2>
+                    <p class="text-brand-navy/70 max-w-2xl mx-auto text-lg font-light">
+                        Una instalación diseñada para la comodidad y el bienestar. Ven y descubre nuestra ciudad para mascotas.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+                    
+                    <!-- Tarjeta de Información -->
+                    <div class="lg:col-span-5 flex flex-col justify-center">
+                        <div class="bg-white rounded-2xl p-8 md:p-10 shadow-xl shadow-brand-navy/5 border border-brand-navy/5 h-full fade-in-up">
+                            
+                            <h3 class="font-serif text-2xl text-brand-navy font-bold mb-8">Pettropolis Co. Cajicá</h3>
+                            
+                            <div class="space-y-8">
+                                <!-- Dirección -->
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center flex-shrink-0 mt-1">
+                                        <i data-lucide="map-pin" class="w-5 h-5 text-brand-gold"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs uppercase tracking-widest text-brand-navy/50 font-bold mb-1">Dirección Principal</p>
+                                        <p class="text-brand-navy font-medium text-lg">Calle 4 # 2 Sur - 50</p>
+                                        <p class="text-brand-navy/70 text-sm mt-1">Cajicá, Cundinamarca, Colombia</p>
+                                    </div>
+                                </div>
+
+                                <!-- Horarios -->
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-brand-navy/5 flex items-center justify-center flex-shrink-0 mt-1">
+                                        <i data-lucide="clock" class="w-5 h-5 text-brand-navy"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs uppercase tracking-widest text-brand-navy/50 font-bold mb-1">Horario de Atención</p>
+                                        <p class="text-brand-navy font-medium">Lunes a Domingo</p>
+                                        <p class="text-brand-navy font-bold text-lg text-brand-gold mt-1">6:00 am - 9:00 pm</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Contacto Directo -->
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-[#25D366]/10 flex items-center justify-center flex-shrink-0 mt-1">
+                                        <i data-lucide="phone" class="w-5 h-5 text-[#25D366]"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs uppercase tracking-widest text-brand-navy/50 font-bold mb-1">Contacto Rápido</p>
+                                        <p class="text-brand-navy font-medium text-lg">310 488 6012</p>
+                                        <a href="https://wa.me/573104886012" target="_blank" class="text-sm text-[#25D366] font-semibold hover:underline mt-1 inline-block">Hablar por WhatsApp</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Botón de Google Maps -->
+                            <div class="mt-10 pt-8 border-t border-brand-navy/10">
+                                <a href="https://maps.app.goo.gl/2KM2d67NB3W6YH2g8" target="_blank" class="w-full flex items-center justify-center gap-2 bg-brand-navy text-white py-4 rounded font-sans font-bold uppercase tracking-wider hover:bg-brand-gold hover:text-brand-navy transition-colors duration-300">
+                                    <i data-lucide="navigation" class="w-5 h-5"></i>
+                                    Cómo Llegar
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Mapa -->
+                    <div class="lg:col-span-7 h-[400px] lg:h-auto min-h-[400px] rounded-2xl overflow-hidden shadow-xl shadow-brand-navy/5 border border-brand-navy/10 fade-in-up" style="transition-delay: 200ms;">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=Calle%204%20%23%202%20Sur%20-%2050,%20Cajic%C3%A1,%20Cundinamarca&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Mapa de ubicación de Pettropolis Co en Cajicá"
+                            class="grayscale-[20%] contrast-125">
+                        </iframe>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. BLOQUE DE ACCIÓN DOMINANTE (FORMULARIO DE RESERVA WHASTAPP) -->
+        <section id="reserva" class="py-24 px-6 relative bg-brand-bg">
+            <!-- Bloque azul trasero para dar efecto 3D -->
+            <div class="absolute inset-0 top-1/2 bg-brand-navy z-0"></div>
+            
+            <div class="max-w-4xl mx-auto relative z-10 bg-white rounded-3xl shadow-2xl shadow-brand-navy/10 border border-brand-navy/5 p-8 md:p-14 fade-in-up overflow-hidden">
+                <!-- Decoración superior dorada -->
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-brand-gold"></div>
+
+                <div class="text-center mb-12">
+                    <span class="text-brand-gold text-xs font-bold tracking-[0.2em] uppercase mb-3 block">Rápido y Sencillo</span>
+                    <h2 class="font-serif text-3xl md:text-5xl text-brand-navy mb-4 font-bold">Agenda su Cita Hoy</h2>
+                    <p class="text-brand-navy/60 text-base max-w-lg mx-auto">Reserva en segundos a través de WhatsApp. Nuestro equipo está listo para recibir a tu peludito con los brazos abiertos.</p>
+                </div>
+
+                <form class="space-y-8" onsubmit="event.preventDefault(); const n = document.getElementById('pet-name').value; const s = document.getElementById('service-type').value; const t = document.getElementById('appointment-input').value; window.open(`https://wa.me/573104886012?text=¡Hola PetTropolis! 🐶🐱 Quiero agendar el servicio de *${s}* para mi mascota *${n}* para la fecha ${t}.`, '_blank');">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-8">
+                        <!-- Nombre Dueño -->
+                        <div class="relative group">
+                            <label class="absolute -top-2.5 left-4 bg-white px-2 text-[0.65rem] uppercase tracking-widest text-brand-navy/50 font-bold z-10 transition-colors group-focus-within:text-brand-gold">Tu Nombre</label>
+                            <div class="relative flex items-center">
+                                <i data-lucide="user" class="absolute left-4 w-5 h-5 text-brand-navy/30 group-focus-within:text-brand-gold transition-colors z-10"></i>
+                                <input type="text" required class="w-full bg-transparent border-2 border-brand-navy/10 rounded-xl pl-12 pr-4 py-3.5 focus:outline-none focus:ring-0 focus:border-brand-gold hover:border-brand-navy/20 transition-colors text-brand-navy font-medium placeholder:text-brand-navy/20 relative z-0" placeholder="Ej. Ana García">
+                            </div>
+                        </div>
+                        
+                        <!-- Nombre Mascota -->
+                        <div class="relative group">
+                            <label class="absolute -top-2.5 left-4 bg-white px-2 text-[0.65rem] uppercase tracking-widest text-brand-navy/50 font-bold z-10 transition-colors group-focus-within:text-brand-gold">Nombre de la Mascota</label>
+                            <div class="relative flex items-center">
+                                <i data-lucide="heart" class="absolute left-4 w-5 h-5 text-brand-navy/30 group-focus-within:text-brand-gold transition-colors z-10"></i>
+                                <input type="text" id="pet-name" required class="w-full bg-transparent border-2 border-brand-navy/10 rounded-xl pl-12 pr-4 py-3.5 focus:outline-none focus:ring-0 focus:border-brand-gold hover:border-brand-navy/20 transition-colors text-brand-navy font-medium placeholder:text-brand-navy/20 relative z-0" placeholder="Ej. Lolita">
+                            </div>
+                        </div>
+
+                        <!-- Tipo de Servicio -->
+                        <div class="relative group">
+                            <label class="absolute -top-2.5 left-4 bg-white px-2 text-[0.65rem] uppercase tracking-widest text-brand-navy/50 font-bold z-10 transition-colors group-focus-within:text-brand-gold">Servicio a Agendar</label>
+                            <div class="relative flex items-center">
+                                <i data-lucide="clipboard-list" class="absolute left-4 w-5 h-5 text-brand-navy/30 group-focus-within:text-brand-gold transition-colors z-10 pointer-events-none"></i>
+                                <select id="service-type" required class="w-full bg-transparent border-2 border-brand-navy/10 rounded-xl pl-12 pr-10 py-3.5 outline-none appearance-none text-brand-navy font-medium cursor-pointer hover:border-brand-navy/20 focus:border-brand-gold transition-colors relative z-0">
+                                    <option value="" disabled selected class="text-brand-navy/40">Seleccionar servicio...</option>
+                                    <option value="Consulta Veterinaria">Consulta Veterinaria</option>
+                                    <option value="Baño y Peluquería">Baño y Peluquería (-10% OFF 1 día ant.)</option>
+                                    <option value="Compra / Petshop">Pedido Petshop (Domicilio)</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="absolute right-4 w-5 h-5 text-brand-navy/40 pointer-events-none z-10 group-focus-within:text-brand-gold transition-colors"></i>
+                            </div>
+                        </div>
+
+                        <!-- Lógica de Calendario -->
+                        <div class="relative group">
+                            <label class="absolute -top-2.5 left-4 bg-white px-2 text-[0.65rem] uppercase tracking-widest text-brand-navy/50 font-bold z-10 transition-colors group-focus-within:text-brand-gold">Fecha Deseada</label>
+                            <div class="relative flex items-center">
+                                <i data-lucide="calendar" class="absolute left-4 w-5 h-5 text-brand-navy/30 group-focus-within:text-brand-gold transition-colors z-10 pointer-events-none"></i>
+                                <div class="w-full bg-transparent border-2 border-brand-navy/10 rounded-xl pl-12 pr-4 py-3.5 group-hover:border-brand-navy/20 focus-within:border-brand-gold transition-colors flex items-center justify-between relative z-0">
+                                    <span id="appointment-display" class="text-brand-navy font-medium pointer-events-none select-none">Seleccionar fecha</span>
+                                    <input type="date" id="appointment-input" required class="absolute inset-0 opacity-0 cursor-pointer date-input-overlay w-full h-full text-transparent z-20">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full flex items-center justify-center gap-3 bg-[#25D366] text-white py-4 md:py-5 rounded-xl font-sans font-bold uppercase tracking-[0.2em] hover:bg-[#128C7E] hover:-translate-y-1 transition-all duration-300 mt-8 shadow-[0_10px_20px_rgba(37,211,102,0.3)] hover:shadow-[0_15px_30px_rgba(37,211,102,0.4)] relative group overflow-hidden">
+                        <!-- Icono SVG WhatsApp Oficial -->
+                        <svg class="w-6 h-6 fill-current relative z-10 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                        </svg>
+                        <span class="relative z-10">Enviar por WhatsApp</span>
+                    </button>
+                    
+                    <p class="text-center text-xs text-brand-navy/50 font-medium mt-4 flex items-center justify-center gap-2">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-[#25D366]"></i>
+                        Serás redirigido de forma segura a WhatsApp para confirmar los detalles.
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- 7. BLOQUE DE REINFORCEMENT (FAQ) -->
+        <section id="faq" class="py-24 px-6 bg-brand-navy text-white">
+            <div class="max-w-3xl mx-auto fade-in-up">
+                <div class="text-center mb-16">
+                    <h2 class="font-serif text-3xl md:text-4xl mb-4 text-white">Dudas Frecuentes</h2>
+                    <p class="text-white/70">Respuestas rápidas para la tranquilidad de nuestras familias.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- FAQ 1 -->
+                    <details class="group border-b border-white/10 pb-4 [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none py-2 text-lg">
+                            <span>¿Dónde están ubicados y cuáles son los horarios?</span>
+                            <span class="transition group-open:rotate-180">
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-brand-gold"></i>
+                            </span>
+                        </summary>
+                        <div class="text-white/70 mt-3 text-sm leading-relaxed pb-2">
+                            Nuestra sede principal se encuentra en la <strong>Carrera 4 # 2 Sur - 50, Cajicá</strong>. Para tu comodidad y el bienestar continuo de tus mascotas, abrimos <strong>TODOS LOS DÍAS</strong> de 6:00 am a 9:00 pm.
+                        </div>
+                    </details>
+                    
+                    <!-- FAQ 2 -->
+                    <details class="group border-b border-white/10 pb-4 [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none py-2 text-lg">
+                            <span>¿Tienen servicio a domicilio para compras de Petshop?</span>
+                            <span class="transition group-open:rotate-180">
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-brand-gold"></i>
+                            </span>
+                        </summary>
+                        <div class="text-white/70 mt-3 text-sm leading-relaxed pb-2">
+                            ¡Claro que sí! Contamos con domicilios súper rápidos para Cajicá, Chía y todos sus alrededores. Además, si te encuentras en otra ciudad, realizamos envíos seguros a toda Colombia 🇨🇴 de cualquiera de nuestros accesorios y alimentos.
+                        </div>
+                    </details>
+
+                    <!-- FAQ 3 -->
+                    <details class="group border-b border-white/10 pb-4 [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none py-2 text-lg">
+                            <span>¿Cómo funciona el descuento de peluquería?</span>
+                            <span class="transition group-open:rotate-180">
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-brand-gold"></i>
+                            </span>
+                        </summary>
+                        <div class="text-white/70 mt-3 text-sm leading-relaxed pb-2">
+                            Es muy fácil. Solo debes escribirnos a nuestro WhatsApp (310 488 6012) o usar el formulario de arriba para agendar el servicio de baño o grooming con al menos <strong>1 día de anticipación</strong>. Al hacerlo, aplicaremos automáticamente un 10% de descuento.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER Y SUB-FOOTER LEGAL -->
+    <footer class="bg-brand-navy pt-16 pb-8 px-6 text-white border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center md:items-start gap-8 mb-16">
+            <!-- Logo Footer -->
+            <div class="flex flex-col items-center md:items-start gap-4">
+                 <img src="https://i.postimg.cc/nhh6xwn8/logo.png" alt="PetTropolis Co Logo" class="w-auto h-20 md:h-24 object-contain hover:scale-105 transition-transform duration-300">
+                 <div class="text-center md:text-left flex flex-col">
+                     <span class="font-serif font-bold text-xl md:text-2xl tracking-wide text-white">Pettropolis<span class="text-brand-gold">co</span></span>
+                     <span class="text-[0.65rem] uppercase tracking-[0.2em] text-white/60 mt-1">Petshop | Veterinaria | Grooming</span>
+                 </div>
+            </div>
+            
+            <div class="text-center md:text-right text-white/60 text-sm">
+                <p class="font-bold text-white mb-2">Contacto & Ubicación</p>
+                <p>Carrera 4 # 2 Sur - 50</p>
+                <p>Cajicá, Cundinamarca, Colombia</p>
+                <p class="mt-2 text-brand-gold font-bold"><i data-lucide="phone" class="w-3 h-3 inline mr-1"></i> 310 488 6012</p>
+                <div class="flex gap-4 justify-center md:justify-end mt-6">
+                    <!-- Instagram -->
+                    <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold hover:text-brand-navy transition-colors duration-300">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <!-- Facebook -->
+                    <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold hover:text-brand-navy transition-colors duration-300">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <!-- TikTok -->
+                    <a href="#" aria-label="TikTok" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold hover:text-brand-navy transition-colors duration-300">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cierre Legal -->
+        <div class="max-w-7xl mx-auto border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
+            <p>&copy; 2026 PetTropolis Co. Todos los derechos reservados.</p>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition-colors duration-300">Términos y Condiciones</a>
+                <a href="#" class="hover:text-white transition-colors duration-300">Aviso de Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        // Inicializar Iconos Lucide
+        lucide.createIcons();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. LÓGICA DE NAVEGACIÓN Y SCROLL ---
+            const navbar = document.getElementById('navbar');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            // Cambio de Navbar al hacer Scroll
+            const handleScroll = () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                    navbar.classList.remove('py-4');
+                    navbar.classList.add('py-2');
+                } else {
+                    navbar.classList.remove('scrolled');
+                    navbar.classList.add('py-4');
+                    navbar.classList.remove('py-2');
+                }
+            };
+            window.addEventListener('scroll', handleScroll);
+            handleScroll(); // Init
+
+            // Menú Móvil Toggle
+            const toggleMenu = () => {
+                const isOpen = mobileMenuBtn.classList.toggle('menu-open');
+                if (isOpen) {
+                    mobileMenu.classList.remove('translate-x-full');
+                    mobileMenu.classList.add('translate-x-0');
+                    document.body.style.overflow = 'hidden'; // Prevenir scroll
+                } else {
+                    mobileMenu.classList.add('translate-x-full');
+                    mobileMenu.classList.remove('translate-x-0');
+                    document.body.style.overflow = '';
+                }
+            };
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+
+            // --- 2. LÓGICA INTELIGENTE DEL CALENDARIO ---
+            const appointmentInput = document.getElementById('appointment-input');
+            const appointmentDisplay = document.getElementById('appointment-display');
+
+            // Función para dar formato elegante a la fecha (Ej: 12 de mayo, 2026)
+            const formatDate = (dateString) => {
+                if (!dateString) return "Seleccionar fecha";
+                const date = new Date(dateString + 'T00:00:00');
+                return date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+            };
+
+            const toISOFormat = (date) => {
+                const tzOffset = date.getTimezoneOffset() * 60000;
+                const localISOTime = (new Date(date - tzOffset)).toISOString().slice(0, 10);
+                return localISOTime;
+            };
+
+            // Setup Inicial (Día de mañana por defecto)
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+
+            const todayISO = toISOFormat(today);
+            const tomorrowISO = toISOFormat(tomorrow);
+
+            appointmentInput.min = todayISO;
+            appointmentInput.value = tomorrowISO;
+            appointmentDisplay.textContent = formatDate(tomorrowISO);
+
+            // Escuchar cambios
+            appointmentInput.addEventListener('change', (e) => {
+                const selectedDate = e.target.value;
+                appointmentDisplay.textContent = formatDate(selectedDate);
+            });
+
+            // --- 3. ANIMACIONES DE INTERSECCIÓN (SCROLL) ---
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach((el) => {
+                observer.observe(el);
+            });
+
+            // --- 4. FAQ ACCORDION LOGIC ---
+            const details = document.querySelectorAll('details');
+            details.forEach((targetDetail) => {
+                targetDetail.addEventListener('click', () => {
+                    details.forEach((detail) => {
+                        if (detail !== targetDetail) {
+                            detail.removeAttribute('open');
+                        }
+                    });
+                });
+            });
+
+            // --- 5. LÓGICA DEL CARRUSEL (SECCIÓN FILOSOFÍA) ---
+            const slides = document.querySelectorAll('#filosofia-carousel img');
+            const prevBtn = document.getElementById('prev-slide');
+            const nextBtn = document.getElementById('next-slide');
+            const dots = document.querySelectorAll('.carousel-dot');
+            let currentSlide = 0;
+            let carouselInterval;
+
+            const showSlide = (index) => {
+                if(!slides.length) return;
+                
+                // Ocultar imagen actual
+                slides[currentSlide].classList.remove('opacity-100');
+                slides[currentSlide].classList.add('opacity-0');
+                dots[currentSlide].classList.remove('bg-brand-gold');
+                dots[currentSlide].classList.add('bg-white/40');
+                
+                // Asignar nueva imagen
+                currentSlide = index;
+                
+                // Mostrar nueva imagen
+                slides[currentSlide].classList.remove('opacity-0');
+                slides[currentSlide].classList.add('opacity-100');
+                dots[currentSlide].classList.remove('bg-white/40');
+                dots[currentSlide].classList.add('bg-brand-gold');
+            };
+
+            const nextSlide = () => {
+                const next = (currentSlide + 1) % slides.length;
+                showSlide(next);
+            };
+
+            const prevSlide = () => {
+                const prev = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(prev);
+            };
+
+            const startCarousel = () => {
+                // Cambiar cada 5 segundos
+                carouselInterval = setInterval(nextSlide, 5000);
+            };
+
+            const resetCarousel = () => {
+                clearInterval(carouselInterval);
+                startCarousel();
+            };
+
+            if (slides.length > 0) {
+                // Listeners de los botones
+                nextBtn.addEventListener('click', () => { nextSlide(); resetCarousel(); });
+                prevBtn.addEventListener('click', () => { prevSlide(); resetCarousel(); });
+                
+                // Listeners de los puntos
+                dots.forEach((dot, idx) => {
+                    dot.addEventListener('click', () => { showSlide(idx); resetCarousel(); });
+                });
+                
+                // Iniciar automatización
+                startCarousel();
+            }
+
+        });
+    </script>
+</body>
+</html>
