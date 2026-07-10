@@ -89,12 +89,6 @@
             appearance: none;
         }
 
-        /* Animación del Menú Hamburguesa */
-        .hamburger-line { transition: all 0.3s ease-in-out; }
-        .menu-open .hamburger-line-1 { transform: translateY(8px) rotate(45deg); }
-        .menu-open .hamburger-line-2 { opacity: 0; }
-        .menu-open .hamburger-line-3 { transform: translateY(-8px) rotate(-45deg); }
-
         /* Ajuste del Navbar en Scroll a color Brand Navy */
         #navbar {
             transition: background-color 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
@@ -111,48 +105,29 @@
 
     <!-- BARRA DE NAVEGACIÓN DINÁMICA -->
     <nav id="navbar" class="fixed w-full z-50 top-0 left-0 py-4 text-white">
-        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-4 md:px-12 flex justify-between items-center">
             
             <!-- Logo Pettropolis Co -->
-            <a href="#inicio" class="flex items-center gap-3 group relative z-50 transition-transform duration-300 hover:scale-105">
-                <img src="https://i.postimg.cc/nhh6xwn8/logo.png" alt="Pettropolis Co Logo" class="h-10 md:h-14 w-auto object-contain">
-                <div class="hidden sm:flex flex-col text-left">
+            <a href="#inicio" class="flex items-center gap-2 md:gap-3 group relative z-50 transition-transform duration-300 hover:scale-105 shrink-0">
+                <img src="https://i.postimg.cc/nhh6xwn8/logo.png" alt="Pettropolis Co Logo" class="h-8 sm:h-10 md:h-14 w-auto object-contain">
+                <div class="hidden lg:flex flex-col text-left">
                     <span class="font-serif font-bold text-lg leading-none tracking-wide text-white">Pettropolis<span class="text-brand-gold">co</span></span>
                     <span class="text-[0.6rem] uppercase tracking-[0.15em] text-white/80 mt-1">Petshop | Veterinaria | Grooming</span>
                 </div>
             </a>
 
-            <!-- Enlaces de Escritorio -->
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
+            <!-- Enlaces de Escritorio y Móvil -->
+            <div class="flex items-center gap-2.5 sm:gap-6 md:gap-8 text-[0.6rem] sm:text-xs md:text-sm font-medium tracking-wide">
                 <a href="#servicios" class="hover:text-brand-gold transition-colors">Servicios</a>
-                <a href="#filosofia" class="hover:text-brand-gold transition-colors">Filosofía</a>
+                <a href="#nosotros" class="hover:text-brand-gold transition-colors">Nosotros</a>
                 <a href="#testimonios" class="hover:text-brand-gold transition-colors">Pacientes</a>
-                <a href="#reserva" class="px-6 py-2.5 bg-brand-gold text-brand-navy rounded font-semibold hover:bg-white hover:text-brand-navy transition-colors duration-300 shadow-lg shadow-brand-gold/20">
-                    AGENDAR CITA
+                <a href="#reserva" class="px-3 py-1.5 md:px-6 md:py-2.5 bg-brand-gold text-brand-navy rounded font-semibold hover:bg-white hover:text-brand-navy transition-colors duration-300 shadow-lg shadow-brand-gold/20 whitespace-nowrap">
+                    <span class="hidden sm:inline">AGENDAR CITA</span>
+                    <span class="sm:hidden">AGENDAR</span>
                 </a>
             </div>
-
-            <!-- Botón Menú Móvil -->
-            <button id="mobile-menu-btn" class="md:hidden relative z-50 w-8 h-6 flex flex-col justify-between items-center focus:outline-none" aria-label="Abrir menú">
-                <span class="hamburger-line hamburger-line-1 w-full h-[2px] bg-white rounded"></span>
-                <span class="hamburger-line hamburger-line-2 w-full h-[2px] bg-white rounded"></span>
-                <span class="hamburger-line hamburger-line-3 w-full h-[2px] bg-white rounded"></span>
-            </button>
         </div>
     </nav>
-
-    <!-- MENÚ MÓVIL (OVERLAY) -->
-    <div id="mobile-menu" class="fixed inset-0 bg-brand-navy z-40 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center items-center">
-        <div class="flex flex-col items-center gap-10 text-white font-serif text-2xl">
-            <a href="#servicios" class="mobile-link hover:text-brand-gold transition-colors">Servicios</a>
-            <a href="#filosofia" class="mobile-link hover:text-brand-gold transition-colors">Nuestra Filosofía</a>
-            <a href="#testimonios" class="mobile-link hover:text-brand-gold transition-colors">Pacientes</a>
-            <a href="#destacados" class="mobile-link hover:text-brand-gold transition-colors">Promociones</a>
-            <a href="#reserva" class="mobile-link mt-6 px-8 py-4 bg-brand-gold text-brand-navy font-sans text-sm tracking-[0.2em] uppercase rounded font-bold shadow-lg shadow-brand-gold/20">
-                Agendar Cita
-            </a>
-        </div>
-    </div>
 
     <main>
         <!-- 1. BLOQUE HERO -->
@@ -250,7 +225,7 @@
         </section>
 
         <!-- 3. BLOQUE DEL PROBLEMA AL RESULTADO (AHORA EN AZUL MARINO PARA ALTO IMPACTO) -->
-        <section id="filosofia" class="py-24 md:py-32 px-6 bg-brand-navy overflow-hidden relative">
+        <section id="nosotros" class="py-24 md:py-32 px-6 bg-brand-navy overflow-hidden relative">
             <!-- Patrón de fondo decorativo sutil -->
             <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#F7B324 1px, transparent 1px); background-size: 30px 30px;"></div>
             
@@ -688,9 +663,6 @@
             
             // --- 1. LÓGICA DE NAVEGACIÓN Y SCROLL ---
             const navbar = document.getElementById('navbar');
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
 
             // Cambio de Navbar al hacer Scroll
             const handleScroll = () => {
@@ -707,23 +679,6 @@
             window.addEventListener('scroll', handleScroll);
             handleScroll(); // Init
 
-            // Menú Móvil Toggle
-            const toggleMenu = () => {
-                const isOpen = mobileMenuBtn.classList.toggle('menu-open');
-                if (isOpen) {
-                    mobileMenu.classList.remove('translate-x-full');
-                    mobileMenu.classList.add('translate-x-0');
-                    document.body.style.overflow = 'hidden'; // Prevenir scroll
-                } else {
-                    mobileMenu.classList.add('translate-x-full');
-                    mobileMenu.classList.remove('translate-x-0');
-                    document.body.style.overflow = '';
-                }
-            };
-            mobileMenuBtn.addEventListener('click', toggleMenu);
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', toggleMenu);
-            });
 
             // --- 2. LÓGICA INTELIGENTE DEL CALENDARIO ---
             const appointmentInput = document.getElementById('appointment-input');
